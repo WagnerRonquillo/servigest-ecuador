@@ -1,0 +1,29 @@
+const mysql = require('mysql2/promise');
+require('dotenv').config();
+
+const parsedPort = Number.parseInt(process.env.DB_PORT || '3306', 10);
+const port = Number.isInteger(parsedPort) && parsedPort > 0 ? parsedPort : 3306;
+
+const pool = mysql.createPool({
+  host: process.env.DB_HOST || 'localhost',
+  port,
+  user: process.env.DB_USER || 'root',
+  password: process.env.DB_PASSWORD || '',
+  database: process.env.DB_NAME || 'servigest_db',
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 50,
+  timezone: 'local',
+});
+
+async function testConnection() {
+  const connection = await pool.getConnection();
+  try {
+    await connection.ping();
+    console.log('Conexion a MySQL establecida correctamente.');
+  } finally {
+    connection.release();
+  }
+}
+
+module.exports = { pool, testConnection };
