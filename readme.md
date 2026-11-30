@@ -39,10 +39,10 @@ Plataforma web desacoplada para registrar, asignar, dar seguimiento, notificar e
 
 ## Credenciales de Prueba
 
-* **Administrador:** `admin@servigest.ec` / `Password123!`
-* **Coordinador:** `coordinador@servigest.ec` / `Password123!`
-* **Técnico:** `tecnico1@servigest.ec` / `Password123!`
-* **Cliente:** `cliente1@empresa.ec` / `Password123!`
+* **Administrador:** `admin@servigest.ec` / `123456`
+* **Coordinador:** `coordinador@servigest.ec` / `123456`
+* **Técnico:** `tecnico1@servigest.ec` / `123456`
+* **Cliente:** `cliente1@empresa.ec` / `123456`
 
 ## Documentación del Proyecto
 
