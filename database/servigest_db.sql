@@ -165,6 +165,15 @@ CREATE TABLE notificaciones (
         ON UPDATE CASCADE ON DELETE SET NULL
 ) ENGINE=InnoDB;
 
+CREATE TABLE tokens_revocados (
+    id_token INT AUTO_INCREMENT PRIMARY KEY,
+    token_hash VARCHAR(255) NOT NULL,
+    expira_en DATETIME NOT NULL,
+    creado_en DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    INDEX idx_tokens_hash (token_hash),
+    INDEX idx_tokens_expira (expira_en)
+) ENGINE=InnoDB;
+
 CREATE INDEX idx_solicitudes_estado ON solicitudes(id_estado_actual);
 CREATE INDEX idx_solicitudes_cliente ON solicitudes(id_cliente);
 CREATE INDEX idx_solicitudes_tecnico ON solicitudes(id_tecnico_actual);
@@ -182,12 +191,12 @@ INSERT INTO roles (id_rol, nombre, descripcion) VALUES
 (4, 'cliente', 'Registro y seguimiento de sus propias solicitudes de servicio');
 
 INSERT INTO usuarios (id_usuario, id_rol, nombre_completo, email, password_hash, activo) VALUES
-(1, 1, 'Wagner Ronquillo', 'admin@servigest.ec', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 1),
-(2, 2, 'Newton Toledo', 'coordinador@servigest.ec', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 1),
-(3, 3, 'Ronald Zambrano', 'tecnico1@servigest.ec', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 1),
-(4, 3, 'Royer Montalvan', 'tecnico2@servigest.ec', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 1),
-(5, 4, 'Martina Menendez', 'cliente1@empresa.ec', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 1),
-(6, 4, 'Angie Andraca', 'cliente2@comercial.ec', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 1);
+(1, 1, 'Wagner Ronquillo', 'admin@servigest.ec', '$2a$10$orE1EuGycA1emrskbFlItuCmXrxR9en8ULw/Bf5SSJgedXjQNmPd6', 1),
+(2, 2, 'Newton Toledo', 'coordinador@servigest.ec', '$2a$10$orE1EuGycA1emrskbFlItuCmXrxR9en8ULw/Bf5SSJgedXjQNmPd6', 1),
+(3, 3, 'Ronald Zambrano', 'tecnico1@servigest.ec', '$2a$10$orE1EuGycA1emrskbFlItuCmXrxR9en8ULw/Bf5SSJgedXjQNmPd6', 1),
+(4, 3, 'Royer Montalvan', 'tecnico2@servigest.ec', '$2a$10$orE1EuGycA1emrskbFlItuCmXrxR9en8ULw/Bf5SSJgedXjQNmPd6', 1),
+(5, 4, 'Martina Menendez', 'cliente1@empresa.ec', '$2a$10$orE1EuGycA1emrskbFlItuCmXrxR9en8ULw/Bf5SSJgedXjQNmPd6', 1),
+(6, 4, 'Angie Andraca', 'cliente2@comercial.ec', '$2a$10$orE1EuGycA1emrskbFlItuCmXrxR9en8ULw/Bf5SSJgedXjQNmPd6', 1);
 
 INSERT INTO clientes (id_cliente, id_usuario, razon_social, ruc_cedula, telefono, direccion_principal) VALUES
 (1, 5, 'IMPORDISPAC Cía. Ltda.', '0991234567001', '04-2551020', 'Av. Francisco de Orellana, Edif. Centrum, Guayaquil'),
