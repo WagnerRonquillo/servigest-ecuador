@@ -37,7 +37,7 @@ const swaggerSpec = {
         required: ['email', 'password'],
         properties: {
           email: { type: 'string', example: 'coordinador@servigest.ec' },
-          password: { type: 'string', example: 'Password123!' },
+          password: { type: 'string', example: '123456' },
         },
       },
       CrearSolicitudRequest: {
