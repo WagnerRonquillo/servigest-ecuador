@@ -174,7 +174,7 @@ CREATE INDEX idx_asignaciones_solicitud_activa ON asignaciones(id_solicitud, act
 CREATE INDEX idx_historial_solicitud ON historial_solicitudes(id_solicitud, fecha_cambio);
 CREATE INDEX idx_notificaciones_destino_leida ON notificaciones(id_usuario_destino, leida);
 
--- SEED DATA (Contrasena para todos: Password123!)
+-- SEED DATA (Contrasena para todos: 123456)
 INSERT INTO roles (id_rol, nombre, descripcion) VALUES
 (1, 'administrador', 'Control total de catalogos, usuarios, parametros SLA y auditoria'),
 (2, 'coordinador', 'Aprobacion, asignacion y reasignacion de solicitudes y supervision operativa'),
