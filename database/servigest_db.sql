@@ -195,11 +195,11 @@ INSERT INTO usuarios (id_usuario, id_rol, nombre_completo, email, password_hash,
 (2, 2, 'Newton Toledo', 'coordinador@servigest.ec', '$2a$10$orE1EuGycA1emrskbFlItuCmXrxR9en8ULw/Bf5SSJgedXjQNmPd6', 1),
 (3, 3, 'Ronald Zambrano', 'tecnico1@servigest.ec', '$2a$10$orE1EuGycA1emrskbFlItuCmXrxR9en8ULw/Bf5SSJgedXjQNmPd6', 1),
 (4, 3, 'Royer Montalvan', 'tecnico2@servigest.ec', '$2a$10$orE1EuGycA1emrskbFlItuCmXrxR9en8ULw/Bf5SSJgedXjQNmPd6', 1),
-(5, 4, 'Martina Menendez', 'cliente1@empresa.ec', '$2a$10$orE1EuGycA1emrskbFlItuCmXrxR9en8ULw/Bf5SSJgedXjQNmPd6', 1),
-(6, 4, 'Angie Andraca', 'cliente2@comercial.ec', '$2a$10$orE1EuGycA1emrskbFlItuCmXrxR9en8ULw/Bf5SSJgedXjQNmPd6', 1);
+(5, 4, 'IMPORDISPAC Cia. Ltda.', 'cliente1@empresa.ec', '$2a$10$orE1EuGycA1emrskbFlItuCmXrxR9en8ULw/Bf5SSJgedXjQNmPd6', 1),
+(6, 4, 'Clinica Kennedy', 'cliente2@comercial.ec', '$2a$10$orE1EuGycA1emrskbFlItuCmXrxR9en8ULw/Bf5SSJgedXjQNmPd6', 1);
 
 INSERT INTO clientes (id_cliente, id_usuario, razon_social, ruc_cedula, telefono, direccion_principal) VALUES
-(1, 5, 'IMPORDISPAC Cía. Ltda.', '0991234567001', '04-2551020', 'Av. Francisco de Orellana, Edif. Centrum, Guayaquil'),
+(1, 5, 'IMPORDISPAC Cia. Ltda.', '0991234567001', '04-2551020', 'Av. Francisco de Orellana, Edif. Centrum, Guayaquil'),
 (2, 6, 'Clinica Kennedy', '0998765432001', '04-2883344', 'Av. Carlos Julio Arosemena Km 2.5, Guayaquil');
 
 INSERT INTO tecnicos (id_tecnico, id_usuario, codigo_empleado, telefono, disponible, capacidad_maxima) VALUES
@@ -281,6 +281,6 @@ INSERT INTO historial_solicitudes (id_solicitud, id_usuario_responsable, id_esta
 (3, 5, NULL, 1, 'Solicitud registrada pendiente de aprobacion.', '2026-11-26 11:30:00');
 
 INSERT INTO notificaciones (id_usuario_destino, id_solicitud, tipo_evento, mensaje, leida, fecha_creacion) VALUES
-(2, 3, 'registro', 'Nueva solicitud SRG-2026-0003 registrada por IMPORDISPAC Cía. Ltda.', 0, '2026-11-26 11:30:00'),
+(2, 3, 'registro', 'Nueva solicitud SRG-2026-0003 registrada por IMPORDISPAC Cia. Ltda.', 0, '2026-11-26 11:30:00'),
 (4, 2, 'asignacion', 'Se te ha asignado la solicitud critica SRG-2026-0002.', 1, '2026-11-26 09:15:00'),
 (5, 1, 'cierre', 'Tu solicitud SRG-2026-0001 ha sido resuelta y cerrada.', 1, '2026-11-20 16:00:00');
