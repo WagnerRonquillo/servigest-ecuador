@@ -182,16 +182,16 @@ INSERT INTO roles (id_rol, nombre, descripcion) VALUES
 (4, 'cliente', 'Registro y seguimiento de sus propias solicitudes de servicio');
 
 INSERT INTO usuarios (id_usuario, id_rol, nombre_completo, email, password_hash, activo) VALUES
-(1, 1, 'Carlos Mendoza (Admin)', 'admin@servigest.ec', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 1),
-(2, 2, 'Andrea Villavicencio (Coord)', 'coordinador@servigest.ec', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 1),
-(3, 3, 'Jorge Zambrano (Tecnico Redes)', 'tecnico1@servigest.ec', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 1),
-(4, 3, 'Luis Paredes (Tecnico Clima)', 'tecnico2@servigest.ec', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 1),
-(5, 4, 'Valeria Cevallos (Cliente 1)', 'cliente1@empresa.ec', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 1),
-(6, 4, 'Roberto Salgado (Cliente 2)', 'cliente2@comercial.ec', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 1);
+(1, 1, 'Wagner Ronquillo', 'admin@servigest.ec', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 1),
+(2, 2, 'Newton Toledo', 'coordinador@servigest.ec', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 1),
+(3, 3, 'Ronald Zambrano', 'tecnico1@servigest.ec', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 1),
+(4, 3, 'Royer Montalvan', 'tecnico2@servigest.ec', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 1),
+(5, 4, 'Martina Menendez', 'cliente1@empresa.ec', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 1),
+(6, 4, 'Angie Andraca', 'cliente2@comercial.ec', '$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjPGga31lW', 1);
 
 INSERT INTO clientes (id_cliente, id_usuario, razon_social, ruc_cedula, telefono, direccion_principal) VALUES
-(1, 5, 'Importadora del Pacifico S.A.', '0991234567001', '04-2551020', 'Av. Francisco de Orellana, Edif. Centrum, Guayaquil'),
-(2, 6, 'Clinica Santa Lucia Cia. Ltda.', '0998765432001', '04-2883344', 'Av. Carlos Julio Arosemena Km 2.5, Guayaquil');
+(1, 5, 'IMPORDISPAC Cía. Ltda.', '0991234567001', '04-2551020', 'Av. Francisco de Orellana, Edif. Centrum, Guayaquil'),
+(2, 6, 'Clinica Kennedy', '0998765432001', '04-2883344', 'Av. Carlos Julio Arosemena Km 2.5, Guayaquil');
 
 INSERT INTO tecnicos (id_tecnico, id_usuario, codigo_empleado, telefono, disponible, capacidad_maxima) VALUES
 (1, 3, 'TEC-001', '0991112233', 1, 5),
@@ -262,16 +262,16 @@ INSERT INTO asignaciones (id_asignacion, id_solicitud, id_tecnico, id_asignado_p
 INSERT INTO historial_solicitudes (id_solicitud, id_usuario_responsable, id_estado_anterior, id_estado_nuevo, observacion, fecha_cambio) VALUES
 (1, 5, NULL, 1, 'Solicitud registrada por el cliente desde el portal web.', '2026-11-20 08:30:00'),
 (1, 2, 1, 2, 'Solicitud validada y aprobada por coordinacion.', '2026-11-20 08:45:00'),
-(1, 2, 2, 3, 'Asignada al tecnico Jorge Zambrano por especialidad en Redes.', '2026-11-20 09:00:00'),
+(1, 2, 2, 3, 'Asignada al tecnico Ronald Zambrano por especialidad en Redes.', '2026-11-20 09:00:00'),
 (1, 3, 3, 4, 'Tecnico en sitio iniciando diagnostico de puerto en rack.', '2026-11-20 10:30:00'),
 (1, 3, 4, 6, 'Se reemplazo patch cord danado en puerto 14 y se reconfiguro el enlace troncal.', '2026-11-20 14:15:00'),
 (1, 2, 6, 7, 'Cierre conforme tras verificacion de resolucion documentada.', '2026-11-20 16:00:00'),
 (2, 6, NULL, 1, 'Solicitud critica registrada por alta temperatura en sala.', '2026-11-26 09:00:00'),
-(2, 2, 1, 3, 'Aprobada y asignada de urgencia al tecnico Luis Paredes (Climatizacion).', '2026-11-26 09:15:00'),
+(2, 2, 1, 3, 'Aprobada y asignada de urgencia al tecnico Royer Montalvan (Climatizacion).', '2026-11-26 09:15:00'),
 (2, 4, 3, 4, 'Revision de presion de gas refrigerante y tarjeta de control en curso.', '2026-11-26 09:45:00'),
 (3, 5, NULL, 1, 'Solicitud registrada pendiente de aprobacion.', '2026-11-26 11:30:00');
 
 INSERT INTO notificaciones (id_usuario_destino, id_solicitud, tipo_evento, mensaje, leida, fecha_creacion) VALUES
-(2, 3, 'registro', 'Nueva solicitud SRG-2026-0003 registrada por Importadora del Pacifico S.A.', 0, '2026-11-26 11:30:00'),
+(2, 3, 'registro', 'Nueva solicitud SRG-2026-0003 registrada por IMPORDISPAC Cía. Ltda.', 0, '2026-11-26 11:30:00'),
 (4, 2, 'asignacion', 'Se te ha asignado la solicitud critica SRG-2026-0002.', 1, '2026-11-26 09:15:00'),
 (5, 1, 'cierre', 'Tu solicitud SRG-2026-0001 ha sido resuelta y cerrada.', 1, '2026-11-20 16:00:00');
