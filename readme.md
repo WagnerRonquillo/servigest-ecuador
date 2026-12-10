@@ -46,4 +46,4 @@ Plataforma web desacoplada para registrar, asignar, dar seguimiento, notificar e
 
 ## Documentación del Proyecto
 
-Los entregables y guías de apoyo del proyecto se encuentran organizados en los documentos técnicos, de usuario y calidad (`Manual_Tecnico_ServiGest.docx`, `Manual_Usuario_ServiGest.docx`, `Informe_Pruebas_Calidad_ServiGest.docx`).
+Los entregables, manuales y demostración del proyecto se encuentran en el repositorio (Entregable_01_Repositorio_ServiGest.docx, Manual_Tecnico_ServiGest.docx, Manual_Usuario_ServiGest.docx, Informe_Pruebas_Calidad_ServiGest.docx y la carpeta VideoDemostracion/).
