@@ -25,6 +25,7 @@ Plataforma web desacoplada para registrar, asignar, dar seguimiento, notificar e
    # Configura .env (PORT, API_BASE_URL, DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME, JWT_SECRET, FRONTEND_URL)
    npm run dev
    ```
+   * Para generar una clave segura para JWT_SECRET, debe de ejecutar: node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
    * API / Healthcheck: `http://localhost:3000/api/health`
    * Swagger UI: `http://localhost:3000/api/docs`
    * Pruebas automatizadas: `npm test`
