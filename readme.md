@@ -35,14 +35,14 @@ servigest_ecuador_proyecto/
    > ```sql
    > DROP DATABASE IF EXISTS servigest_db;
    > ```
-   > Si ya tienes una base llamada `servigest_db`, **se eliminará por completo (tablas y datos) y se volverá a crear desde cero.**
+   > Si ya tiene una base llamada `servigest_db`, **se eliminará por completo (tablas y datos) y se volverá a crear desde cero.**
    >
-   > **Si tienes información que quieras conservar, haz un respaldo ANTES de ejecutar el script.**
+   > **Si tiene información que quiera conservar, haga un respaldo ANTES de ejecutar el script.**
 2. **Backend:**
    ```bash
    cd servigest-backend
    npm install
-   cp .env.example .env      # En Windows (CMD): copy .env.example .env
+   copy .env.example .env
    # Edita .env con tus valores (ver variables abajo)
    npm run dev
    ```
@@ -54,7 +54,7 @@ servigest_ecuador_proyecto/
    > ```bash
    > node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
    > ```
-   > **Copie el resultado completo y úselo como valor de `JWT_SECRET`.** No comparta ni suba esta clave al repositorio.
+   > **Copie el resultado completo y úselo como valor de `JWT_SECRET`.**
    * API / Healthcheck: `http://localhost:3000/api/health`
    * Swagger UI: `http://localhost:3000/api/docs`
    * Pruebas automatizadas: `npm test`
@@ -63,7 +63,7 @@ servigest_ecuador_proyecto/
    ```bash
    cd servigest-frontend
    npm install
-   cp .env.example .env      # En Windows (CMD): copy .env.example .env
+   copy .env.example .env    
    # Configura .env (VITE_API_URL, VITE_SOCKET_URL)
    npm run dev
    ```
@@ -71,7 +71,7 @@ servigest_ecuador_proyecto/
 
 ## Credenciales de Prueba
 
-> Estas credenciales son **solo para desarrollo y demostración**. No deben usarse en un entorno de producción.
+> Usuarios generados por el script servigest_db.sql para probar los distintos roles de la plataforma.
 
 * **Administrador:** `admin@servigest.ec` / `123456`
 * **Coordinador:** `coordinador@servigest.ec` / `123456`
