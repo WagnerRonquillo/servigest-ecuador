@@ -8,6 +8,18 @@ Plataforma web desacoplada para registrar, asignar, dar seguimiento, notificar e
 * **Frontend (`servigest-frontend`):** React 18, Vite, React Router, React Hook Form + Zod, Axios con interceptores y Socket.IO Client.
 * **Base de Datos:** MySQL 8.0+ (`servigest_db`) con transacciones ACID, cálculo de plazos SLA (`parametros_sla`) y bitácora histórica (`historial_solicitudes`).
 
+## Estructura del Repositorio
+
+```text
+servigest_ecuador_proyecto/
+├── database/             # Script SQL (servigest_db.sql): esquema y datos semilla
+├── docs/                 # Entregables y manuales en formato .docx
+├── servigest-backend/    # API REST + WebSocket (Node.js / Express)
+├── servigest-frontend/   # Aplicación web (React + Vite)
+├── VideoDemostracion/    # Video de demostración del proyecto
+└── readme.md
+```
+
 ## Características Principales
 
 * **Autenticación y Roles:** Inicio de sesión con JWT, cierre de sesión con invalidación de token (`POST /api/auth/logout`) y vistas/permisos diferenciados para `administrador`, `coordinador`, `tecnico` y `cliente`.
@@ -18,27 +30,36 @@ Plataforma web desacoplada para registrar, asignar, dar seguimiento, notificar e
 ## Pasos Rápidos para Ejecutar Localmente
 
 1. **Base de datos:** Ejecuta `database/servigest_db.sql` en MySQL / MySQL Workbench para crear `servigest_db`, tablas y datos semilla.
+   > ⚠️ **Advertencia:** el script comienza con `DROP DATABASE IF EXISTS servigest_db;`, por lo que **elimina y recrea** la base `servigest_db` si ya existe. Si tienes datos que quieras conservar, respáldalos antes de ejecutarlo.
 2. **Backend:**
    ```bash
    cd servigest-backend
    npm install
-   # Configura .env (PORT, API_BASE_URL, DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME, JWT_SECRET, FRONTEND_URL)
+   cp .env.example .env      # En Windows (CMD): copy .env.example .env
+   # Edita .env con tus valores (ver variables abajo)
    npm run dev
    ```
+   * Variables de entorno (`.env`):
+     * `PORT`, `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `JWT_SECRET`, `JWT_EXPIRES_IN` (duración del token, por defecto `8h`) y `FRONTEND_URL`.
+     * `API_BASE_URL` (opcional, no viene en `.env.example`): URL base que muestra Swagger; si no se define, usa `http://localhost:<PORT>`.
    * Para generar una clave segura para JWT_SECRET, debe de ejecutar: node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
    * API / Healthcheck: `http://localhost:3000/api/health`
    * Swagger UI: `http://localhost:3000/api/docs`
    * Pruebas automatizadas: `npm test`
+     > **Nota:** `npm test` incluye pruebas de integración (`tests/solicitudes.integration.test.js`) que se conectan a la base de datos real y ejecutan consultas y borrados sobre ella. Requieren **MySQL en ejecución, `.env` configurado y el script `servigest_db.sql` ya cargado** (datos semilla incluidos). Sin eso, esas pruebas fallarán.
 3. **Frontend:**
    ```bash
    cd servigest-frontend
    npm install
+   cp .env.example .env      # En Windows (CMD): copy .env.example .env
    # Configura .env (VITE_API_URL, VITE_SOCKET_URL)
    npm run dev
    ```
    * Portal Web: `http://localhost:5173`
 
 ## Credenciales de Prueba
+
+> Estas credenciales son **solo para desarrollo y demostración**. No deben usarse en un entorno de producción.
 
 * **Administrador:** `admin@servigest.ec` / `123456`
 * **Coordinador:** `coordinador@servigest.ec` / `123456`
@@ -47,4 +68,11 @@ Plataforma web desacoplada para registrar, asignar, dar seguimiento, notificar e
 
 ## Documentación del Proyecto
 
-Los entregables, manuales y demostración del proyecto se encuentran en el repositorio (Entregable_01_Repositorio_ServiGest.docx, Manual_Tecnico_ServiGest.docx, Manual_Usuario_ServiGest.docx, Informe_Pruebas_Calidad_ServiGest.docx y la carpeta VideoDemostracion/).
+Los entregables y manuales se encuentran en la carpeta `docs/`, y la demostración en `VideoDemostracion/`:
+
+* `docs/Entregable_01_Repositorio_ServiGest.docx`
+* `docs/Manual_Tecnico_ServiGest.docx`
+* `docs/Manual_Usuario_ServiGest.docx`
+* `docs/Informe_Pruebas_Calidad_ServiGest.docx`
+* `docs/Diagramas_Arquitectura_y_ER.docx`
+* `VideoDemostracion/` (video de demostración)
