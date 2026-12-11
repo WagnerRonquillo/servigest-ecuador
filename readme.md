@@ -30,7 +30,14 @@ servigest_ecuador_proyecto/
 ## Pasos Rápidos para Ejecutar Localmente
 
 1. **Base de datos:** Ejecuta `database/servigest_db.sql` en MySQL / MySQL Workbench para crear `servigest_db`, tablas y datos semilla.
-   > ⚠️ **Advertencia:** el script comienza con `DROP DATABASE IF EXISTS servigest_db;`, por lo que **elimina y recrea** la base `servigest_db` si ya existe. Si tienes datos que quieras conservar, respáldalos antes de ejecutarlo.
+   > ### ¡ATENCIÓN! ESTE SCRIPT BORRA LA BASE DE DATOS EXISTENTE
+   > El archivo `servigest_db.sql` comienza con:
+   > ```sql
+   > DROP DATABASE IF EXISTS servigest_db;
+   > ```
+   > Si ya tienes una base llamada `servigest_db`, **se eliminará por completo (tablas y datos) y se volverá a crear desde cero.**
+   >
+   > **Si tienes información que quieras conservar, haz un respaldo ANTES de ejecutar el script.**
 2. **Backend:**
    ```bash
    cd servigest-backend
@@ -42,7 +49,12 @@ servigest_ecuador_proyecto/
    * Variables de entorno (`.env`):
      * `PORT`, `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `JWT_SECRET`, `JWT_EXPIRES_IN` (duración del token, por defecto `8h`) y `FRONTEND_URL`.
      * `API_BASE_URL` (opcional, no viene en `.env.example`): URL base que muestra Swagger; si no se define, usa `http://localhost:<PORT>`.
-   * Para generar una clave segura para JWT_SECRET, debe de ejecutar: node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
+   > ### Genera tu propia clave segura para `JWT_SECRET`
+   > Antes de iniciar el backend, debe generar una clave y pegarla en `JWT_SECRET` dentro de su archivo `.env`. Ejecute en la terminal:
+   > ```bash
+   > node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
+   > ```
+   > **Copie el resultado completo y úselo como valor de `JWT_SECRET`.** No comparta ni suba esta clave al repositorio.
    * API / Healthcheck: `http://localhost:3000/api/health`
    * Swagger UI: `http://localhost:3000/api/docs`
    * Pruebas automatizadas: `npm test`
